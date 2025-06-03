@@ -28,8 +28,7 @@ This project is a one-to-one video calling application built with the MERN stack
 - Real-time signaling with Socket.io
 - Simple UI for entering/calling user IDs, answering, and ending calls
 
-## References
-- Based on: https://medium.com/@dheeraj_gupta/video-calling-mern-application-webrtc-d20b36e0f2c3
+
 
 ---
 Replace placeholder assets and environment variables as needed for production use.
