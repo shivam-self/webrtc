@@ -13,6 +13,7 @@ function App() {
   const [userId, setUserId] = useState('');
   const [isCallAccepted, setIsCallAccepted] = useState(false);
   const [incominCallInfo, setIncominCallInfo] = useState({});
+  const [mySocketId, setMySocketId] = useState('');
 
   useEffect(() => {
     navigator.mediaDevices.getUserMedia({ video: true, audio: true })
@@ -20,9 +21,13 @@ function App() {
         setStream(mediaStream);
         myVideoRef.current.srcObject = mediaStream;
       }).catch((error) => console.error('Error accessing media devices:', error));
+    socket.on('connect', () => {
+      setMySocketId(socket.id);
+    });
     socket.on('incomingCall', handleIncomingCall);
     socket.on('callEnded', destroyConnection);
     return () => {
+      socket.off("connect");
       socket.off("incomingCall", handleIncomingCall);
       socket.off("callEnded", destroyConnection)
     };
@@ -91,7 +96,7 @@ function App() {
         />
         <button onClick={initiateCall} className='input bg-blue'>Call user</button>
       </div>
-      <section className='m-4'>My ID: <u><i>{socket?.id}</i></u></section>
+      <section className='m-4'>My ID: <u><i>{mySocketId || 'Connecting...'}</i></u></section>
       <div className='flex flex-row gap-4 m-4 mb-8'>
         <div>
           <h3 className='text-center'>My Video</h3>
