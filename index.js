@@ -16,15 +16,19 @@ const io = new Server(server, {
 
 io.on('connection', (socket) => {
   console.log('my socket id:', socket.id);
+
   socket.on('initiateCall', ({ userId, signalData, myId }) => {
     io.to(userId).emit('incomingCall', { signalData, from: myId });
   });
+
   socket.on('answerCall', (data) => {
     io.to(data.to).emit('callAccepted', data.signal);
   });
+
   socket.on('endCall', ({ to }) => {
     io.to(to).emit('callEnded');
   });
+
   socket.on('disconnect', () => {
     console.log('User disconnected:', socket.id);
   });
