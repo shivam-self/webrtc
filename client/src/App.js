@@ -3,7 +3,7 @@ import { io } from 'socket.io-client';
 import SimplePeer from 'simple-peer';
 import './App.css';
 
-const socket = io('http://localhost:4000'); // server URL
+const socket = io('https://webrtc-rnbt.onrender.com'); // server URL updated to deployed backend
 
 function App() {
   const myVideoRef = useRef();
